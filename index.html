@@ -262,7 +262,52 @@
   footer .brand{display:inline;color:#fff;font-weight:700}
   footer .rc{color:#8FA0BC}
   .footer-nav{display:flex;gap:22px;flex-wrap:wrap}
+  p.small{font-size:.86rem;line-height:1.55;color:#5A6B85;margin-top:10px;max-width:62ch}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://thinkloop.org/#organization",
+      "name": "ThinkLoop",
+      "legalName": "THINKLOOP LTD",
+      "url": "https://thinkloop.org/",
+      "logo": "https://thinkloop.org/logo.png",
+      "foundingDate": "2026-11-19",
+      "founder": {
+        "@type": "Person",
+        "name": "Dr Sanyaolu A. Ameye"
+      },
+      "email": "sanyaameye@hotmail.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "RC",
+        "value": "10020583"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Osun State",
+        "addressCountry": "NG"
+      },
+      "sameAs": [
+        "https://github.com/ameye"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://thinkloop.org/#website",
+      "url": "https://thinkloop.org/",
+      "name": "ThinkLoop",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://thinkloop.org/#organization"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -278,6 +323,7 @@
       <a href="#evidence">Evidence</a>
       <a href="#approach">Approach</a>
       <a href="#founder">Founder</a>
+      <a href="projects/">Projects</a>
       <a href="resources/">Resources</a>
       <a class="btn btn-primary nav-cta" href="#contact">Start a conversation</a>
     </nav>
@@ -327,7 +373,7 @@
       <div class="card">
         <div class="num">Loop 01</div>
         <h3>Human-in-the-loop</h3>
-        <p>Clinical oversight is not a compliance checkbox. It is the design. Every model we ship keeps a clinician in the decision path.</p>
+        <p>Clinical oversight is not a compliance checkbox. It is the design. The rule for anything we ship: a clinician stays in the decision path.</p>
       </div>
       <div class="card">
         <div class="num">Loop 02</div>
@@ -380,7 +426,7 @@
       </ol>
     </div>
 
-    <p class="services-bridge">The methods were built and validated in clinical settings. <b>We apply the same discipline to whatever AI project you bring</b>, and the clinical record below is the evidence behind that claim, not the limit of it.</p>
+    <p class="services-bridge">Each method below comes from work we can show: a platform we run, code we publish, and studies whose protocols we can point to. <b>That record is evidence of capability, not a list of clients</b> &mdash; there are none yet.</p>
 
     <div class="services-detail">
       <h3>How the work is scoped</h3>
@@ -409,8 +455,9 @@
       <div class="vitalis" id="vitalis">
         <div>
           <span class="vtag">Live platform</span>
-          <h3>Vitalis, our own platform</h3>
-          <p>Vitalis is ThinkLoop's own agentic health platform, live at <a href="https://vitalis.thinkloop.org" target="_blank" rel="noopener">vitalis.thinkloop.org</a> on version 0.9.0 with 45 endpoints. It is multitenant: separate organisations run on one deployment, with their data held apart. Production ML and MLOps engagements are delivered on the back of it, so the practice in this card is one we run rather than one we recommend. The live service is publicly reachable.</p>
+          <h3>Vitalis &mdash; live platform</h3>
+          <p>Vitalis is a multitenant conversational health platform, live at <a href="https://vitalis.thinkloop.org" target="_blank" rel="noopener">vitalis.thinkloop.org</a>, <span class="vitalis-fact">version 0.9.0, 48 routes exposing 57 operations</span> <span class="vitalis-stamp">(read from the live service production on 12 December 2026 at 11:10 UTC)</span>. Its distinguishing feature is a per-tenant, hash-chained audit log: append-only, locked against concurrent writers, with Merkle batches, inclusion proofs and OpenTimestamps anchoring available through an operator command, and a rule in the code that a pending batch is never described as anchored. It is the environment our validation work is being built around. No client engagement has run on it yet.</p>
+          <p class="small">Two limits a technical reader should have from us rather than find themselves. A tenant with no model key configured receives an offline mock reply instead of a model response, on every channel including the phone line. And the audit log detects edits by anyone who cannot rewrite the file: it holds no writer key, so a full rewrite with recomputed hashes verifies clean, and anchoring to a public timestamp is what closes that gap. Anchoring runs on demand, not continuously. Both are in the code, both would be discovered in an afternoon, and a limitation stated by its author reads differently from one found by a reviewer.</p>
         </div>
         <a class="btn btn-ghost" href="https://vitalis.thinkloop.org" target="_blank" rel="noopener">Open Vitalis</a>
       </div>
@@ -446,12 +493,12 @@
       <div class="evidence-item">
         <div>
           <div class="kind">Live platform · multitenant</div>
-          <h3>Vitalis, our own health platform</h3>
+          <h3>Vitalis &mdash; live health platform</h3>
           <div class="for"><span>Service</span>Production ML / MLOps</div>
         </div>
         <div class="copy">
-          <p><b>What it is.</b> A conversational health platform, built across 74 modules, with a FHIR backend, a test suite and 45 endpoints, live at version 0.9.0. One deployment serves several organisations, each with its own agent, knowledge base and data boundary.</p>
-          <p><b>What it proves.</b> Production work is delivered on the back of a system we run ourselves. Tenancy isolation, integration and deployment are our daily practice, not a reference architecture we recommend and have never built.</p>
+          <p><b>What it is.</b> A conversational health platform, built across 74 modules, with a FHIR backend and a test suite, <span class="vitalis-fact">version 0.9.0, 48 routes exposing 57 operations</span> <span class="vitalis-stamp">(read from the live service production on 12 December 2026 at 11:10 UTC)</span>. One deployment serves several organisations, each with its own agent, audit log and data boundary. What it does on every channel is one model call per turn, with conversation memory, behind a deterministic emergency guardrail, and an audit record of each turn.</p>
+          <p><b>What it proves.</b> That the system exists and runs: one deployment, several tenants, data boundaries that hold. It does not prove that engagements have run on it, because none have. It is the environment our validation work is being built around.</p>
         </div>
       </div>
 
@@ -552,7 +599,7 @@
     <div class="approach-grid">
       <div class="approach-item">
         <h3><span class="ico">◆</span> Clinician-led, by design</h3>
-        <p>Founded and run by Dr Sanyaolu A. Ameye, MBBS, FWACS, FMCORL, MDS, a consultant ENT surgeon and health data scientist. He has led the company since 2016.</p>
+        <p>Founded and run by Dr Sanyaolu A. Ameye, MBBS, FWACS, FMCORL, MDS, a consultant ENT surgeon and health data scientist. He has practised in health data science since 2016; THINKLOOP LTD was incorporated in 2026.</p>
       </div>
       <div class="approach-item">
         <h3><span class="ico">◆</span> Validation is the moat</h3>
@@ -564,10 +611,10 @@
       </div>
       <div class="approach-item">
         <h3><span class="ico">◆</span> Rigour without hype</h3>
-        <p>Peer-review discipline in everything: reproducible pipelines, honest metrics, no pipeline comparisons, no inflated claims.</p>
+        <p>Peer-review discipline in everything: reproducible pipelines, honest metrics, no data leakage, no inflated claims.</p>
       </div>
     </div>
-    <p class="approach-note">Client engagements are confidential and are described by site, not by name: Site A, Site B, Site C. That is why no client logos appear anywhere on this page. The evidence above is our own platform and research record, shown precisely because the client work behind it cannot be.</p>
+    <p class="approach-note">No client engagement is described on this page, because there are none yet. The work above is our own platform and research record, shown because a claim about capability should be open to inspection.</p>
   </div>
 </section>
 
@@ -587,15 +634,17 @@
       </div>
       <div class="founder-copy">
         <p>
-          Dr Ameye is a consultant ENT surgeon and health data scientist. He founded ThinkLoop in 2016.
+          Dr Ameye is a consultant ENT surgeon and health data scientist. He has worked in health
+          data science since 2016; THINKLOOP LTD was incorporated in November 2026.
         </p>
         <p>
           His clinical and technical work spans otology and hearing, rhinology, head and neck, paediatric
           ENT, and health data science.
         </p>
         <p>
-          He leads ThinkLoop's projects personally, from the first data-readiness conversation to the deployed,
-          monitored system. Engagements run across Nigeria and West Africa, and client work is not named.
+          He leads each engagement personally, from the first data-readiness conversation to the
+          handover session. The company works with health-tech startups and hospitals in Nigeria
+          and West Africa.
         </p>
       </div>
     </div>
@@ -627,6 +676,7 @@
     <div class="footer-inner">
       <span><span class="brand">THINKLOOP LTD</span> <span class="rc">&middot; RC 10020583</span></span>
       <nav class="footer-nav" aria-label="Footer">
+        <a href="projects/">Projects</a>
         <a href="resources/">Resources</a>
         <a href="mailto:sanyaameye@hotmail.com">Contact</a>
       </nav>
