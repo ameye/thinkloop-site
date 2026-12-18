@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What actually happens when you validate a clinical AI model | ThinkLoop</title>
+<meta name="description" content="The fuzzy audiogram case: why crisp decibel cut-offs round away what a clinician reads, and what external validation meant on 410 real ears.">
+<link rel="canonical" href="https://thinkloop.org/blog/validating-an-ai-audiogram/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ThinkLoop">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="What actually happens when you validate a clinical AI model">
+<meta property="og:description" content="The fuzzy audiogram case: why crisp decibel cut-offs round away what a clinician reads, and what external validation meant on 410 real ears.">
+<meta property="og:url" content="https://thinkloop.org/blog/validating-an-ai-audiogram/">
+<meta property="og:image" content="https://thinkloop.org/logo-lockup.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="480">
+<meta property="og:image:alt" content="ThinkLoop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What actually happens when you validate a clinical AI model">
+<meta name="twitter:description" content="The fuzzy audiogram case: why crisp decibel cut-offs round away what a clinician reads, and what external validation meant on 410 real ears.">
+<meta name="twitter:image" content="https://thinkloop.org/logo-lockup.png">
+<meta name="author" content="Dr Sanyaolu A. Ameye">
+<style>
+  @font-face{
+    font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
+    src:url('../../fonts/inter-var-latin.woff2') format('woff2');
+  }
+  :root{
+    --navy:#1B2A4A;
+    --navy-deep:#12203C;
+    --teal:#2A9D8F;
+    --teal-ink:#1D6F68;
+    --teal-soft:#E6F4F2;
+    --gold:#D4A843;
+    --gold-ink:#7A5B12;
+    --ink:#1E293B;
+    --muted:#5B6B82;
+    --bg:#FFFFFF;
+    --bg-soft:#F6F8FB;
+    --line:#E5EAF1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{max-width:760px;margin:0 auto;padding:0 24px}
+  a{color:var(--teal-ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1120px;margin:0 auto;padding:0 24px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;color:var(--navy);letter-spacing:-0.02em}
+  .brand img{height:38px;width:38px}
+  .brand:hover{text-decoration:none}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--ink);font-weight:500;font-size:15px}
+  .nav-links a:hover{color:var(--teal-ink);text-decoration:none}
+  .nav-links a[aria-current="page"]{color:var(--teal-ink);font-weight:600}
+  .nav-cta{padding:10px 20px}
+  .nav-links a.nav-cta{color:#fff}
+  .nav-mobile{display:none;font-size:14px;font-weight:600;color:var(--teal-ink)}
+  @media(max-width:1040px){
+    .nav-links{gap:16px}
+    .nav-links a{font-size:14px;white-space:nowrap}
+    .nav-cta{padding:9px 16px}
+  }
+  @media(max-width:820px){
+    .nav-links{display:none}
+    .nav-mobile{display:inline-block}
+  }
+
+  .crumbs{background:var(--bg-soft);border-bottom:1px solid var(--line);padding:13px 0;font-size:13.5px}
+  .crumbs .inner{max-width:1120px;margin:0 auto;padding:0 24px}
+  .crumbs a{color:var(--teal-ink)}
+  .crumbs span{color:var(--muted)}
+  .crumbs .sep{color:var(--muted);margin:0 8px}
+
+  article{padding:72px 0}
+  .eyebrow{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+    color:var(--teal-ink);margin-bottom:16px;
+  }
+  h1{font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--navy);line-height:1.15;letter-spacing:-0.02em;margin-bottom:20px}
+  .byline{font-size:14px;color:var(--muted);margin-bottom:36px}
+  .byline b{color:var(--navy)}
+  .prose p{font-size:17px;color:var(--ink);margin-bottom:22px}
+  .prose h2{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;margin:40px 0 14px}
+  .prose ul{margin:0 0 22px 22px}
+  .prose li{font-size:17px;margin-bottom:10px}
+  .prose blockquote{
+    border-left:3px solid var(--gold);padding:4px 0 4px 20px;margin:0 0 24px;
+    font-size:18px;color:var(--navy);font-style:italic;
+  }
+  .callout{
+    background:var(--teal-soft);border:1px solid rgba(42,157,143,.4);border-radius:12px;
+    padding:20px 24px;margin:28px 0;font-size:15.5px;color:var(--ink);
+  }
+  .callout b{color:var(--navy)}
+  .prose .refs{font-size:13.5px;color:var(--muted);margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+  .prose .refs a{word-break:break-all}
+
+  footer{background:var(--navy-deep);color:#8FA0BC;padding:26px 0;font-size:13.5px}
+  .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;max-width:1120px;margin:0 auto;padding:0 24px}
+  footer a{color:#B9C6DC}
+  footer a:hover{color:#fff}
+  footer .brand{display:inline;color:#fff;font-weight:700}
+  footer .rc{color:#8FA0BC}
+  .footer-nav{display:flex;gap:22px;flex-wrap:wrap}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://thinkloop.org/blog/validating-an-ai-audiogram/#post",
+      "headline": "What actually happens when you validate a clinical AI model",
+      "description": "The fuzzy audiogram case: why crisp decibel cut-offs round away what a clinician reads, and what external validation meant on 410 real ears.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en-GB",
+      "mainEntityOfPage": "https://thinkloop.org/blog/validating-an-ai-audiogram/",
+      "image": "https://thinkloop.org/logo-lockup.png",
+      "author": { "@id": "https://thinkloop.org/#founder" },
+      "publisher": { "@id": "https://thinkloop.org/#organization" },
+      "about": ["clinical validation", "audiology", "fuzzy logic", "machine learning"],
+      "citation": [
+        { "@type": "CreativeWork", "name": "A fuzzy logic framework for audiogram interpretation", "url": "https://doi.org/10.2139/ssrn.7532157" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thinkloop.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://thinkloop.org/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "What actually happens when you validate a clinical AI model", "item": "https://thinkloop.org/blog/validating-an-ai-audiogram/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="../../index.html">
+      <img src="../../logo.svg" alt="ThinkLoop logo">
+      ThinkLoop
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../../index.html#loop">The Loop</a>
+      <a href="../../index.html#services">Services</a>
+      <a href="../../index.html#evidence">Evidence</a>
+      <a href="../../index.html#approach">Approach</a>
+      <a href="../../index.html#founder">Founder</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../blog/" aria-current="page">Blog</a>
+      <a href="../../resources/">Resources</a>
+      <a class="btn btn-primary nav-cta" href="../../index.html#contact">Start a conversation</a>
+    </nav>
+    <a class="nav-mobile" href="../../index.html">Home</a>
+  </div>
+</header>
+
+<div class="crumbs">
+  <div class="inner">
+    <a href="../../">Home</a><span class="sep">&rsaquo;</span><a href="../">Blog</a><span class="sep">&rsaquo;</span><span>What actually happens when you validate a clinical AI model</span>
+  </div>
+</div>
+
+<main>
+<article>
+  <div class="container">
+    <span class="eyebrow">Validation field notes</span>
+    <h1>What actually happens when you validate a clinical AI model</h1>
+    <p class="byline">By <b>Dr Sanyaolu A. Ameye</b> &middot; 18 December 2026 &middot; 6 min read</p>
+
+    <div class="prose">
+
+      <p>
+        Most clinical AI never survives contact with real records. That is not cynicism; it is arithmetic.
+        A model that looks strong on a benchmark has answered exactly one question &mdash; does it separate
+        the labels someone already assigned &mdash; and none of the harder ones: does the uncertainty survive
+        into the output, does it behave sensibly at the boundary between categories, and would a clinician
+        trust it at two in the morning. This post is the honest record of one validation, because the
+        method is the part worth reading.
+      </p>
+
+      <h2>The problem we started with</h2>
+      <p>
+        A pure-tone audiogram is a recording of hearing thresholds across frequencies, and it is graded into
+        categories &mdash; normal, mild, moderate, severe, profound &mdash; by comparing each threshold against a
+        fixed decibel cut-off. A patient at 39&nbsp;dB is &ldquo;mild&rdquo;; at 41&nbsp;dB they are &ldquo;moderate&rdquo;. The two
+        recordings are clinically almost identical, but a crisp threshold reports them as different boxes.
+      </p>
+      <p>
+        Any clinician reading the same audiogram sees a gradation, not a step. The grading scheme rounds
+        that gradation away and then hands the rounded number downstream, where decisions are made. The
+        information is not lost by the audiometer &mdash; it is discarded at the boundary.
+      </p>
+
+      <blockquote>
+        The question was not &ldquo;can a model classify audiograms&rdquo;. It was &ldquo;can we keep the gradation the
+        clinician already sees, instead of throwing it away at the cut-off&rdquo;.
+      </blockquote>
+
+      <h2>What we built instead</h2>
+      <p>
+        We encoded the grading as a set of fuzzy rules: each threshold belongs to every category to some
+        degree, and the final grade is a weighted read across them rather than a single box. A threshold
+        at 40&nbsp;dB is then honestly &ldquo;partly mild, partly moderate&rdquo;, and that ambiguity is carried forward
+        into the output instead of being resolved by fiat. The system is a Mamdani fuzzy inference engine,
+        which is to say it is explicit: every rule is written down, every membership function is inspectable,
+        and the reasoning is reproducible rather than learned from a black box.
+      </p>
+
+      <h2>What &ldquo;validation&rdquo; actually meant</h2>
+      <p>
+        Validation here was not a test-set accuracy number. It was three things done in order, and the order
+        matters:
+      </p>
+      <ul>
+        <li><b>External records.</b> The model was exercised on 410 real ears, not on a resample of the data
+        it was designed against. A model validated on the same records it was tuned on has validated nothing.</li>
+        <li><b>Graded agreement, not just a headline number.</b> We looked at how the fuzzy grades behaved at
+        the boundaries where the old crisp scheme fails, because that is where clinical disagreement lives.</li>
+        <li><b>The method published with the claim.</b> The code, the rules, the parameters, the test suite and
+        a Docker image are all in the repository, so the result can be re-run rather than merely believed.</li>
+      </ul>
+
+      <div class="callout">
+        <b>What this model is not:</b> a cleared device, and not a claim about how it should be used clinically.
+        It is an instrument others can run and check. The difference between &ldquo;we validated this&rdquo; and &ldquo;you
+        can re-run the validation yourself&rdquo; is the whole point.
+      </div>
+
+      <h2>The lesson worth keeping</h2>
+      <p>
+        If you are evaluating a clinical AI product, or building one, the single most useful question is not
+        &ldquo;what is your accuracy&rdquo;. It is &ldquo;on whose records, and can I re-run it&rdquo;. Accuracy without
+        provenance is a marketing number. Validation is not a score a model earns once; it is the evidence
+        trail a model leaves, and if the trail does not exist, neither does the validation.
+      </p>
+      <p>
+        That is the work we do at ThinkLoop &mdash; build, then validate on the client's own records, then hand
+        over the evidence, the code and the method. This post is what the middle step looks like in practice.
+      </p>
+
+      <div class="refs">
+        <b>References and source</b><br>
+        Ameye, S. A. <em>A fuzzy logic framework for audiogram interpretation.</em> SSRN preprint,
+        DOI <a href="https://doi.org/10.2139/ssrn.7532157">10.2139/ssrn.7532157</a>.<br>
+        Source code and test suite: <a href="https://github.com/ameye/fuzzy-audiogram">github.com/ameye/fuzzy-audiogram</a> (MIT licence).
+      </div>
+
+    </div>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span><span class="brand">THINKLOOP LTD</span> <span class="rc">&middot; RC 10020583</span></span>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../../projects/">Projects</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../resources/">Resources</a>
+      <a href="mailto:sanyaameye@hotmail.com">Contact</a>
+    </nav>
+    <span>&copy; 2026 THINKLOOP LTD</span>
+  </div>
+</footer>
+</body>
+</html>

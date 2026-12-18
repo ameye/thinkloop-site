@@ -15,6 +15,7 @@ COPY sitemap.xml /usr/share/nginx/html/sitemap.xml
 COPY fonts /usr/share/nginx/html/fonts
 COPY resources /usr/share/nginx/html/resources
 COPY projects /usr/share/nginx/html/projects
+COPY blog /usr/share/nginx/html/blog
 COPY 404.html /usr/share/nginx/html/404.html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
