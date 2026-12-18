@@ -10,6 +10,7 @@ COPY logo.svg /usr/share/nginx/html/logo.svg
 COPY logo-lockup.svg /usr/share/nginx/html/logo-lockup.svg
 COPY logo.png /usr/share/nginx/html/logo.png
 COPY logo-lockup.png /usr/share/nginx/html/logo-lockup.png
+COPY founder-headshot.jpg /usr/share/nginx/html/founder-headshot.jpg
 COPY robots.txt /usr/share/nginx/html/robots.txt
 COPY sitemap.xml /usr/share/nginx/html/sitemap.xml
 COPY fonts /usr/share/nginx/html/fonts
