@@ -297,6 +297,34 @@
           "name": "Weekly clinical sweep of Kaggle competitions",
           "url": "https://github.com/ameye/kaggle-clinical-sweep",
           "description": "A weekly scripted sweep of kaggle.com screened against a clinical lexicon, rendered as a dated PDF report."
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "OtoGemma",
+          "url": "https://otogemma.thinkloop.org",
+          "description": "Offline-first otology and tympanic membrane triage decision layer on Google HAI-DEF models (MedGemma + MedSigLIP), with WHO Primary Ear and Hearing Care triage.",
+          "creativeWorkStatus": "InProgress"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "AeroGemma",
+          "url": "https://aerogemma.thinkloop.org",
+          "description": "Acoustic airway and dysphonia triage decision layer on Google HeAR and MedGemma.",
+          "creativeWorkStatus": "InProgress"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "SurgiGemma",
+          "url": "https://surgigemma.thinkloop.org",
+          "description": "Preoperative ENT surgical safety agent reconciling booking, CT findings and coagulation labs.",
+          "creativeWorkStatus": "InProgress"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Vitalis",
+          "url": "https://vitalis.thinkloop.org",
+          "description": "Multitenant agentic health platform.",
+          "creativeWorkStatus": "InProgress"
         }
       ]
     },
@@ -348,12 +376,13 @@
     <span class="eyebrow">Projects</span>
     <h1>What we build, and what proves it</h1>
     <p class="lead">
-      A short list of work published with its evidence attached. Each entry carries the repository,
-      the licence and the record a visitor can check without asking us. Entries are added when that
-      exists, not before.
+      A short list of work published with its evidence attached, and &mdash; further down &mdash; the work
+      currently in progress, labelled as such. Published entries carry the repository, the licence and
+      the record a visitor can check without asking us. Entries are added when that exists, not before.
     </p>
     <div class="hero-meta">
       <div class="stat"><b>4</b><span>public repositories</span></div>
+      <div class="stat"><b>8</b><span>ongoing projects</span></div>
       <div class="stat"><b>2</b><span>open licences</span></div>
       <div class="stat"><b>0</b><span>client engagements listed &mdash; there are none yet</span></div>
     </div>
@@ -513,6 +542,86 @@
   </div>
 </section>
 
+<section id="ongoing">
+  <div class="container">
+    <span class="eyebrow">Ongoing work</span>
+    <h2>In progress, and labelled that way</h2>
+    <p class="lead">
+      Work under active development, shown so a visitor can see what ThinkLoop is building now &mdash;
+      not as finished evidence. &ldquo;Ongoing&rdquo; means the thing will change. Where a live demo or a public
+      repository exists it is linked; where the repository is still private, the entry says so.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>HAI-DEF Clinical AI Suite</h3>
+        <p>Three offline-first decision layers for ear, nose and throat care, built on Google's open
+        Health AI Developer Foundations models and entered to the MedGemma Impact Challenge:
+        otology triage, acoustic airway &amp; dysphonia triage, and preoperative surgical safety.</p>
+        <div class="page-ref">
+          Live demos:
+          <a href="https://otogemma.thinkloop.org">OtoGemma</a> &middot;
+          <a href="https://aerogemma.thinkloop.org">AeroGemma</a> &middot;
+          <a href="https://surgigemma.thinkloop.org">SurgiGemma</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>Vitalis</h3>
+        <p>A multitenant agentic health platform. The product that carries ThinkLoop's clinical-AI
+        work into practice.</p>
+        <div class="page-ref"><a href="https://vitalis.thinkloop.org">Open Vitalis</a></div>
+      </article>
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>CATALYST / DELTA-sleep</h3>
+        <p>Cross-silo federated learning across three institutional sites, computing a shared feature
+        space over different participant cohorts without moving the data.</p>
+      </article>
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>ENT knowledge graph</h3>
+        <p>Methods and baselines for a clinical ear, nose and throat knowledge graph.</p>
+      </article>
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>Otitis media network meta-analysis</h3>
+        <p>A PROSPERO-registered network meta-analysis of otitis media interventions.</p>
+      </article>
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>Hearing-care resilience</h3>
+        <p>Facility-disruption resilience analysis of Nigeria's hearing-care network; manuscript submitted.</p>
+      </article>
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>Machines That Learn</h3>
+        <p>A plain-language guide to AI written for clinicians.</p>
+      </article>
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>earscope-ai</h3>
+        <p>Otoscopy image classification for ENT triage &mdash; the dataset and baseline that now feed OtoGemma.</p>
+      </article>
+
+    </div>
+
+    <p class="lib-note">
+      Research programmes above are described without a repository link where the repository is still
+      private; the link appears when the work reaches a shareable state.
+    </p>
+  </div>
+</section>
+
 <section class="band" id="not-here">
   <div class="container">
     <span class="eyebrow" style="color:#9BC8C2">What is not on this page</span>
@@ -525,9 +634,9 @@
         anonymised or otherwise, because there is nothing to anonymise.</p>
       </div>
       <div class="band-item">
-        <h3>No unpublished research</h3>
-        <p>Manuscripts under review and studies in progress are not described here. They appear when
-        they are public, with the DOI.</p>
+        <h3>Ongoing is labelled, not dressed up</h3>
+        <p>Work in progress appears above under &ldquo;Ongoing work&rdquo;. Manuscripts under peer review are not
+        described in detail until they are public, with the DOI.</p>
       </div>
       <div class="band-item">
         <h3>No third-party data</h3>
