@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects | ThinkLoop</title>
-<meta name="description" content="Open repositories from ThinkLoop: what each project is, the licence it carries, and the artefact a visitor can check without asking us.">
+<meta name="description" content="Work under active development at ThinkLoop, labelled as ongoing: the HAI-DEF clinical AI suite, Vitalis, and clinical-AI research programmes.">
 <link rel="canonical" href="https://thinkloop.org/projects/">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="ThinkLoop">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Projects | ThinkLoop">
-<meta property="og:description" content="Open repositories from ThinkLoop: what each project is, the licence it carries, and the artefact a visitor can check without asking us.">
+<meta property="og:description" content="Work under active development at ThinkLoop, labelled as ongoing: the HAI-DEF clinical AI suite, Vitalis, and clinical-AI research programmes.">
 <meta property="og:url" content="https://thinkloop.org/projects/">
 <meta property="og:image" content="https://thinkloop.org/logo-lockup.png">
 <meta property="og:image:width" content="1920">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="ThinkLoop">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Projects | ThinkLoop">
-<meta name="twitter:description" content="Open repositories from ThinkLoop: what each project is, the licence it carries, and the artefact a visitor can check without asking us.">
+<meta name="twitter:description" content="Work under active development at ThinkLoop, labelled as ongoing: the HAI-DEF clinical AI suite, Vitalis, and clinical-AI research programmes.">
 <meta name="twitter:image" content="https://thinkloop.org/logo-lockup.png">
 <meta name="author" content="THINKLOOP LTD">
 <style>
@@ -254,7 +254,7 @@
       "@id": "https://thinkloop.org/projects/#page",
       "url": "https://thinkloop.org/projects/",
       "name": "Projects",
-      "description": "Open repositories from ThinkLoop: what each project is, the licence it carries, and the artefact a visitor can check without asking us.",
+      "description": "Work under active development at ThinkLoop, labelled as ongoing: the HAI-DEF clinical AI suite, Vitalis, and clinical-AI research programmes.",
       "inLanguage": "en-GB",
       "isPartOf": {
         "@type": "WebSite",
@@ -274,29 +274,24 @@
       "hasPart": [
         {
           "@type": "CreativeWork",
-          "name": "A fuzzy logic framework for audiogram interpretation",
-          "url": "https://github.com/ameye/fuzzy-audiogram",
-          "description": "Mamdani fuzzy inference for graded pure-tone audiometric classification, with an SSRN preprint (DOI 10.2139/ssrn.7532157), MIT-licensed code, a test suite, CI and a Docker image.",
-          "license": "https://opensource.org/licenses/MIT"
+          "name": "OtoGemma",
+          "url": "https://otogemma.thinkloop.org",
+          "description": "Offline-first otology and tympanic membrane triage decision layer on Google HAI-DEF models (MedGemma + MedSigLIP), with WHO Primary Ear and Hearing Care triage.",
+          "creativeWorkStatus": "InProgress"
         },
         {
           "@type": "CreativeWork",
-          "name": "Head and neck cancer registry, South-West Nigeria, 1990-2020",
-          "url": "https://github.com/ameye/hnc-nigeria-geospatial",
-          "description": "820 de-identified registry cases with WGS84 point geometry, released for re-checking and reuse.",
-          "license": "https://creativecommons.org/licenses/by/4.0/"
+          "name": "AeroGemma",
+          "url": "https://aerogemma.thinkloop.org",
+          "description": "Acoustic airway and dysphonia triage decision layer on Google HeAR and MedGemma.",
+          "creativeWorkStatus": "InProgress"
         },
         {
           "@type": "CreativeWork",
-          "name": "Outpatient appointment no-show prediction",
-          "url": "https://github.com/ameye/no-show-predict",
-          "description": "No-show risk prediction with risk-based overbooking and reminder policy simulation, developed on a public appointment dataset, with data request and ethics documentation for local validation."
-        },
-        {
-          "@type": "CreativeWork",
-          "name": "Weekly clinical sweep of Kaggle competitions",
-          "url": "https://github.com/ameye/kaggle-clinical-sweep",
-          "description": "A weekly scripted sweep of kaggle.com screened against a clinical lexicon, rendered as a dated PDF report."
+          "name": "SurgiGemma",
+          "url": "https://surgigemma.thinkloop.org",
+          "description": "Preoperative ENT surgical safety agent reconciling booking, CT findings and coagulation labs.",
+          "creativeWorkStatus": "InProgress"
         },
         {
           "@type": "CreativeWork",
@@ -354,171 +349,16 @@
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow">Projects</span>
-    <h1>What we build, and what proves it</h1>
+    <h1>What we are building now</h1>
     <p class="lead">
-      A short list of work published with its evidence attached, and &mdash; further down &mdash; the work
-      currently in progress, labelled as such. Published entries carry the repository, the licence and
-      the record a visitor can check without asking us. Entries are added when that exists, not before.
+      Work under active development, shown so a visitor can see what ThinkLoop is building today.
+      Where a live demo or a public repository exists it is linked; where the repository is still
+      private, the entry says so.
     </p>
     <div class="hero-meta">
-      <div class="stat"><b>4</b><span>public repositories</span></div>
-      <div class="stat"><b>7</b><span>ongoing projects</span></div>
-      <div class="stat"><b>2</b><span>open licences</span></div>
+      <div class="stat"><b>8</b><span>ongoing projects</span></div>
       <div class="stat"><b>0</b><span>client engagements listed &mdash; there are none yet</span></div>
     </div>
-  </div>
-</section>
-
-<section id="index">
-  <div class="container">
-    <span class="eyebrow">Open repositories</span>
-    <h2>Four repositories you can read tonight</h2>
-    <p class="lead">Every line below names what supports it. If you cannot click it, we have not earned it.</p>
-
-    <div class="lib-list">
-
-      <article class="resource-card">
-        <div class="rc-num">01</div>
-        <div class="rc-body">
-          <div class="rc-kind">Clinical model &middot; Audiology &middot; Open source</div>
-          <h3><a href="https://github.com/ameye/fuzzy-audiogram">A fuzzy logic framework for audiogram interpretation</a></h3>
-          <p class="rc-desc">
-            Audiometry grades hearing at crisp decibel cut-offs and rounds away the gradation a clinician
-            reads in the same recording. This encodes the grading as fuzzy rules instead, so the
-            uncertainty survives into the output rather than being lost at the boundary.
-          </p>
-          <dl class="rc-meta">
-            <div>
-              <dt>What is in it</dt>
-              <dd>A Mamdani fuzzy inference system for graded pure-tone classification: the rules, the
-              parameters, the test suite, continuous integration and a Docker image. The methods and
-              results are written up in an SSRN preprint.</dd>
-            </div>
-            <div>
-              <dt>What it is not</dt>
-              <dd>A cleared device, and not validated for clinical use. The repository is an instrument
-              others can run and check, not a claim about how it should be used.</dd>
-            </div>
-          </dl>
-          <div class="rc-chips">
-            <span>MIT licence</span>
-            <span>Python 3.10+</span>
-            <span>Test suite, CI, Docker image</span>
-            <span>SSRN preprint, 2026 &middot; DOI 10.2139/ssrn.7532157</span>
-          </div>
-        </div>
-        <div class="rc-action">
-          <a class="btn btn-primary" href="https://github.com/ameye/fuzzy-audiogram">Open the repository</a>
-          <a class="rc-file" href="https://doi.org/10.2139/ssrn.7532157">Read the preprint</a>
-        </div>
-      </article>
-
-      <article class="resource-card">
-        <div class="rc-num">02</div>
-        <div class="rc-body">
-          <div class="rc-kind">Registry &middot; Geospatial &middot; Open data</div>
-          <h3><a href="https://github.com/ameye/hnc-nigeria-geospatial">Head and neck cancer registry, South-West Nigeria, 1990&ndash;2020</a></h3>
-          <p class="rc-desc">
-            820 de-identified registry cases with WGS84 point geometry, released so the geography can be
-            checked and reused rather than described. It is the dataset behind the geographic access work,
-            published in a form another researcher can re-run.
-          </p>
-          <dl class="rc-meta">
-            <div>
-              <dt>What is in it</dt>
-              <dd>Case-level records with de-identified location points, the geometry and the code that
-              reads them.</dd>
-            </div>
-            <div>
-              <dt>Who it is for</dt>
-              <dd>Cancer registry teams and access researchers who want a geography they can reproduce
-              instead of a map in a paper.</dd>
-            </div>
-          </dl>
-          <div class="rc-chips">
-            <span>CC-BY-4.0</span>
-            <span>820 cases</span>
-            <span>WGS84 point geometry</span>
-            <span>De-identified</span>
-          </div>
-        </div>
-        <div class="rc-action">
-          <a class="btn btn-primary" href="https://github.com/ameye/hnc-nigeria-geospatial">Open the repository</a>
-        </div>
-      </article>
-
-      <article class="resource-card">
-        <div class="rc-num">03</div>
-        <div class="rc-body">
-          <div class="rc-kind">Operational analytics &middot; Appointments</div>
-          <h3><a href="https://github.com/ameye/no-show-predict">Outpatient appointment no-show prediction</a></h3>
-          <p class="rc-desc">
-            A no-show risk model for outpatient appointments, with a simulation of risk-based overbooking
-            and reminder policies. The deliverable is a booking policy, not a score, and the repository
-            carries the package needed to test it on a clinic's own records.
-          </p>
-          <dl class="rc-meta">
-            <div>
-              <dt>What it is built on</dt>
-              <dd>A public appointment dataset of 110,527 bookings, with a temporal train/test split,
-              SHAP interpretation and calibration reporting.</dd>
-            </div>
-            <div>
-              <dt>What it is not</dt>
-              <dd>Trained on any hospital's own records. That is the open step, and the data request and
-              ethics documentation for it are in the repository.</dd>
-            </div>
-          </dl>
-          <div class="rc-chips">
-            <span>Public dataset</span>
-            <span>Prototype &middot; not locally validated</span>
-            <span>No licence file yet</span>
-          </div>
-        </div>
-        <div class="rc-action">
-          <a class="btn btn-primary" href="https://github.com/ameye/no-show-predict">Open the repository</a>
-        </div>
-      </article>
-
-      <article class="resource-card">
-        <div class="rc-num">04</div>
-        <div class="rc-body">
-          <div class="rc-kind">Ongoing &middot; Recurring report</div>
-          <h3><a href="https://github.com/ameye/kaggle-clinical-sweep">Weekly clinical sweep of Kaggle competitions</a></h3>
-          <p class="rc-desc">
-            A script that pulls every competition listed on Kaggle, screens titles, briefs and hosts against
-            a clinical lexicon with a negative filter for look-alikes, and renders a dated PDF of what is
-            open, what is new since the last sweep, and what has closed.
-          </p>
-          <dl class="rc-meta">
-            <div>
-              <dt>Why it exists</dt>
-              <dd>Clinically relevant datasets appear on Kaggle faster than anyone tracks them. This keeps
-              one list, dated, with the screening rule written down so a reader can argue with it.</dd>
-            </div>
-            <div>
-              <dt>What it is not</dt>
-              <dd>A judgement on any competition's clinical value. It is a screen, and the lexicon is in
-              the repository for anyone to change.</dd>
-            </div>
-          </dl>
-          <div class="rc-chips">
-            <span>Ongoing &middot; run weekly</span>
-            <span>Dated PDF reports</span>
-            <span>No licence file yet</span>
-          </div>
-        </div>
-        <div class="rc-action">
-          <a class="btn btn-primary" href="https://github.com/ameye/kaggle-clinical-sweep">Open the repository</a>
-        </div>
-      </article>
-
-    </div>
-
-    <p class="lib-note">
-      A project is listed here when its evidence is public, and not before. Where a repository has no
-      licence file, the entry says so rather than claiming a right nobody has granted.
-    </p>
   </div>
 </section>
 
@@ -533,6 +373,20 @@
     </p>
 
     <div class="cards">
+
+      <article class="card">
+        <span class="num">Ongoing</span>
+        <h3>HAI-DEF Clinical AI Suite</h3>
+        <p>Three offline-first decision layers for ear, nose and throat care, built on Google's open
+        Health AI Developer Foundations models and entered to the MedGemma Impact Challenge:
+        otology triage, acoustic airway &amp; dysphonia triage, and preoperative surgical safety.</p>
+        <div class="page-ref">
+          Live demos:
+          <a href="https://otogemma.thinkloop.org">OtoGemma</a> &middot;
+          <a href="https://aerogemma.thinkloop.org">AeroGemma</a> &middot;
+          <a href="https://surgigemma.thinkloop.org">SurgiGemma</a>
+        </div>
+      </article>
 
       <article class="card">
         <span class="num">Ongoing</span>
